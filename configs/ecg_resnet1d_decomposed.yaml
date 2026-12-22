@@ -1,0 +1,105 @@
+#######################################################################################
+# Decomposed Non-Negative Treatment Hazard Configuration
+# Treatment-free Softplus baseline hazard + non-negative factorized drug-decay hazard
+#######################################################################################
+
+experiment_name: "ECGResNet1D_Decomposed_Treatments"
+experiment_name_args: ["model.patient_specific_beta", "model.init_lr"]
+dataset_name: "CardioOncModule"
+
+data:
+  batch_size: 256
+  twelve_lead: True
+  years: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  labels:
+    - acute_myocardial_infraction
+    - afib
+    - artherosclerosis
+    - ascvd_ihd
+    - av_block
+    - bb_and_fbs
+    - cardiomyopathy
+    - cardiomyopathy_wo_secondary
+    - conductive_disorder
+    - critical_electrical_delays
+    - heart_failure
+    - ischemic_heart_disease
+    - ischemic_stroke
+    - myocarditis_simple
+    - other_supraventricular
+    - peripherial_vascular_disease
+    - severe_venous_throembolism
+    - valve_disorders
+    - venous_throembolism
+    - ventricular_critical_arrhythmia
+    - under_50
+    - drop_10_from_start
+    - realized_aries
+    - SEX
+  event_labels: []
+  age_group: "all"
+  ecg_subset: "all"
+  ecg_12_transforms: ["normalize_v3"]
+  tabular_columns_to_use:
+    - AGE_AT_ECG
+    - RACE_ETHNICITY
+    - AGE_AT_DIAGNOSIS
+    - diabetes
+    - hypertension
+    - LDL_VALUE_mean
+    - LDL_VALUE_ever_above_100
+    - HDL_VALUE_mean
+    - HDL_VALUE_ever_below_40
+    - TOTAL_CHOL_VALUE_mean
+    - TOTAL_CHOL_VALUE_ever_above_200
+    - BMI_mean
+    - BMI_ever_above_30
+  since: "CANCER"
+  sample_propn: 1.0
+  use_saved: True
+  num_workers: 8
+  time_tabular_features: True
+  historical_features_in_baseline: False
+  include_cvd_drugs: False
+  anth_holdout: True
+  trastuzumab_holdout: True
+  likelihood_loss: False
+  counterfactual_model: False
+  counterfactual_model_into_relabeled_outcome: False
+  relabeled_step: False
+  predict_cancer: False
+  ici_holdout: True
+
+model_name: "ECGResNet1D_Decomposed_Treatments"
+model:
+  num_diseases: 24
+  num_years: 15
+  init_lr: 0.0005
+  optimizer: "AdamW"
+  weight_decay: 0.01
+  head_depths: 2
+  head_init_dim: 128
+  temporal_hidden: 64
+  dropout: 0.2
+  backbone_dropout: 0.1
+  first_kernel_size: 7
+  kernel_size: 3
+  layer_widths: [64, 128, 256, 512, 512]
+  num_blocks: [2, 2, 2, 2]
+  pool_pre_heads: True
+  use_se_blocks: True
+  patient_specific_beta: False
+  allow_negative_cvd: False
+  no_ecg_ablation: False
+  use_pc_grad: False
+
+trainer:
+  max_epochs: 50
+  patience: 10
+  scheduler: "cosine"
+  min_lr: 0.000001
+  devices: 1
+  leave_cvd: False
+  leave_onc: False
+
+find_unused_parameters_ddp: True

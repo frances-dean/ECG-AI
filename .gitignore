@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+
+# Data, waveforms, checkpoints, and outputs
+data/
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.h5
+*.csv
+*.parquet
+figures*/
+outputs*/
+results*/
+disease_specific_ici_matching*/
+individual_treatment_effect_regression*/
+logs/
+wandb/
+mlruns/
+
+# Notebooks & OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
